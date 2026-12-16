@@ -12,7 +12,7 @@ export const useProjectStore = defineStore('projects', () => {
   }
 
   async function open(id: string) {
-    project.value = await api('/projects/' + id)
+    project.value = await api(`/projects/${id}`)
   }
 
   async function save(data: Project, files: File[], removeCover: boolean): Promise<number> {

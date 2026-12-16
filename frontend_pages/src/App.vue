@@ -5,7 +5,7 @@
 <template>
   <v-app>
     <v-main>
-      <AppHeader v-if="$route.path !== '/login'" />
+      <AppHeader />
       <router-view :key="$route.path"></router-view>
     </v-main>
   </v-app>

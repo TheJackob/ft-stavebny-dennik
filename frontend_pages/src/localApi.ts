@@ -1,4 +1,4 @@
-import type { Employee, Entry, Project } from './types'
+import type { Employee, Entry, EntrySummary, Project, ProjectSummary } from './types'
 
 type DiaryRow = Entry & { projectId: number }
 
@@ -72,20 +72,20 @@ function openDatabase() {
   })
 }
 
-async function access<T>(
+async function access<T, R>(
   key: string,
   mode: IDBTransactionMode,
-  handle: (value: T, store: IDBObjectStore) => unknown,
+  handle: (value: T, store: IDBObjectStore) => R,
 ) {
   const db = await openDatabase()
 
   try {
-    return await new Promise<unknown>((resolve, reject) => {
+    return await new Promise<R>((resolve, reject) => {
       const tx = db.transaction('dennik', mode)
       const store = tx.objectStore('dennik')
       const request = store.get(key)
 
-      let result: unknown
+      let result: R
 
       request.onsuccess = () => {
         try {
@@ -112,7 +112,7 @@ async function access<T>(
 }
 
 export async function localPhoto(name: string) {
-  const file = await access<Blob>(
+  const file = await access<Blob | undefined, Blob | undefined>(
     name,
     'readonly',
     (value) => value
@@ -150,12 +150,25 @@ function save<T extends { id: number }>(
   return { id: row.id }
 }
 
+type ProjectPath = `/projects/${string}`
+type EntriesPath = `/projects/${string}/entries`
+type EntryPath = `/projects/${string}/entries/${string}`
+type Saved = { id: number }
+type ApiResult = Employee[] | ProjectSummary[] | Project | EntrySummary[] | Entry | Saved | undefined
+
+export function localApi(path: '/employees'): Promise<Employee[]>
+export function localApi(path: '/projects'): Promise<ProjectSummary[]>
+export function localApi(path: EntriesPath): Promise<EntrySummary[]>
+export function localApi(path: EntryPath): Promise<Entry>
+export function localApi(path: ProjectPath): Promise<Project>
+export function localApi(path: string, method: 'POST' | 'PUT', body: Employee | FormData): Promise<Saved>
+export function localApi(path: string, method: 'DELETE'): Promise<undefined>
 export function localApi(
   path: string,
-  method: string,
+  method = 'GET',
   body?: FormData | object,
 ) {
-  return access<Data>(
+  return access<Data, ApiResult>(
     'data',
     method === 'GET' ? 'readonly' : 'readwrite',
     (data, store) => {

@@ -9,7 +9,7 @@ export const useDiaryStore = defineStore('diary', () => {
   const dates = computed(() => entries.value.map((e) => e.date))
 
   function path(projectId: string) {
-    return '/projects/' + projectId + '/entries'
+    return `/projects/${projectId}/entries` as const
   }
   
   async function load(projectId: string) {
@@ -17,7 +17,7 @@ export const useDiaryStore = defineStore('diary', () => {
   }
 
   async function open(projectId: string, id: string) {
-    entry.value = await api(path(projectId) + '/' + id)
+    entry.value = await api(`${path(projectId)}/${id}`)
   }
 
   async function save(
