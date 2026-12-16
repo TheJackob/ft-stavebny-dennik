@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 18V0H18" stroke="#bfd7de" stroke-width=".8" fill="none"/>
+    </pattern>
+    <pattern id="stair" width="12" height="50" patternUnits="userSpaceOnUse">
+      <path d="M1 0V50" stroke="#46768a" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="340" fill="#e1f1f3"/>
+  <rect width="640" height="340" fill="url(#grid)"/>
+  <g transform="rotate(-16 320 170)" fill="none" stroke="#397087">
+    <path d="M65 20H551V329H65Z M0 4H620M42 -35V450M568 -30V430M-10 348H600M65 -50V430M551 -50V430M-20 177H600M273 -40V400"/>
+    <path stroke-width="8" d="M66 20H160M229 20H380M460 20H551V88M551 139V229M551 283V329H477M402 329H230M149 329H65V260M65 207V139M65 78V16M274 20V180H199M148 180H65M274 329V239M274 181V193M351 329V180H393M445 180H551M344 20V86H405M447 86H550"/>
+    <path stroke-width="2" d="M148 180V130A50 50 0 0 1 198 180M274 238H229A45 45 0 0 1 274 193M395 180V130A50 50 0 0 1 445 180M446 86V45A41 41 0 0 0 405 86M95 30V90H222V30ZM160 30V90M65 100H70M95 48H222M115 216H222V248H115ZM115 274H222V305H115Z"/>
+    <path d="M368 227H451V300H368ZM368 259H451M383 227V300M385 245H420V280H385Z"/>
+    <path stroke-width="2" d="M158 16H230V24H158ZM380 16H460V24H380ZM61 78H69V139H61ZM61 207H69V260H61ZM547 88H556V139H547ZM547 229H556V283H547ZM149 325H230V333H149ZM402 325H477V333H402Z"/>
+    <rect x="295" y="106" width="110" height="48" fill="url(#stair)"/>
+    <path d="M290 130H398L391 125M398 130L391 135M0 280H640M128 -20V344M470 -20V344" stroke-width=".8"/>
+  </g>
+</svg>
