@@ -14,6 +14,7 @@ import { router } from './router.ts'
 const vuetify = createVuetify({
     locale: { locale: 'sk', messages: {sk} },
     theme: {
+        defaultTheme: 'light',
         themes: {
             light: {
                 colors: {
