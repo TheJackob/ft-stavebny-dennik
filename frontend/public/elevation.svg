@@ -1,0 +1,26 @@
+<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" stroke="#c3cbe3" fill="none"/>
+    </pattern>
+    <pattern id="windows" width="60" height="98" patternUnits="userSpaceOnUse" y="24">
+      <path d="M0 2H60M0 8H60M0 15H60M0 90H60M0 42H60M0 54H60M0 66H60M0 78H60" stroke="#94a1c8" stroke-width=".8"/>
+      <path d="M13 30H47V79H13Z" stroke="#475f98" stroke-width="2" fill="#c6d6f2"/>
+      <path d="M16 33H44V76H16ZM30 33V76M16 48H44M9 26H51M10 82H50" stroke="#475f98" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="340" fill="#edf1fc"/>
+  <rect width="640" height="340" fill="url(#grid)"/>
+  <g stroke="#445a94" fill="none">
+    <path d="M0 55H640M0 120H640M0 316H640M35 0V340M615 0V340M215 0V340M435 0V340M0 28H640M326 0V340" opacity=".65"/>
+    <path d="M38 120 68 55H582L614 120Z" fill="#b9c9e8" stroke-width="2"/>
+    <path d="M42 120H608V316H42Z" stroke-width="3" fill="url(#windows)"/>
+    <path d="M212 316V120H199L326 24 453 120H436V316Z" stroke-width="3" fill="#edf1fc"/>
+    <path d="M224 110 326 34 426 110ZM212 116H436M212 124H436M212 216H436M212 220H436M212 232H436" stroke-width="2"/>
+    <circle cx="326" cy="82" r="20" fill="#c7d7f4" stroke-width="2"/>
+    <path d="M326 62V102M306 82H346M294 316V269A32 32 0 0 1 358 269V316Z" fill="#b2c9ed" stroke-width="2"/>
+    <path d="M294 269H358M326 238V316M280 316V269A46 46 0 0 1 372 269V316"/>
+    <path d="M235 127H418V214H235Z" fill="url(#windows)"/>
+    <path d="M220 125V316M428 125V316M231 125V316M418 125V316M0 322H640M40 118H210M440 118H610" stroke-width="2"/>
+  </g>
+</svg>

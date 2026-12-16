@@ -1,11 +1,12 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  import AppHeader from './components/AppHeader.vue';
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <v-app>
+    <v-main>
+      <AppHeader v-if="$route.path !== '/login'" />
+      <router-view :key="$route.path"></router-view>
+    </v-main>
+  </v-app>
 </template>
-
-<style scoped></style>
